@@ -3,7 +3,7 @@ import { routes } from "@/routes";
 import { useNavigate, useParams } from "react-router";
 import { GroupExpenseForm } from "../components/group-expense-form";
 import { GroupExpenseNotFound } from "../components/group-expense-not-found";
-import { useGroupExpenseBySlug, useGroupExpenseStore } from "../store";
+import { useGroupExpenseBySlug, useGroupExpenseStore, useIsNameTaken } from "../store";
 import type { GroupExpenseInput } from "../types";
 
 export function GroupExpenseEditPage() {
@@ -11,6 +11,7 @@ export function GroupExpenseEditPage() {
   const navigate = useNavigate();
   const item = useGroupExpenseBySlug(slug);
   const update = useGroupExpenseStore((s) => s.update);
+  const isNameTaken = useIsNameTaken(item?.id); // must sit above the `if (!item)` early return
 
   if (!item) return <GroupExpenseNotFound />;
 
@@ -28,6 +29,7 @@ export function GroupExpenseEditPage() {
       <GroupExpenseForm
         initial={{ name: item.name, content: item.content }}
         submitLabel="Save"
+        isNameTaken={isNameTaken}
         onSubmit={handleSubmit}
         onCancel={() => navigate(viewHref)}
       />

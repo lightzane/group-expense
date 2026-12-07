@@ -1,3 +1,4 @@
+import { normalizeName } from "@/features/group-expense/name";
 import { nowIso } from "@/lib/date";
 import { uniqueSlug } from "@/lib/slugify";
 import { RESERVED_EXPENSE_SLUGS } from "@/routes";
@@ -48,3 +49,12 @@ export const useGroupExpenseStore = create<GroupExpenseStore>((set, get) => ({
 
 export const useGroupExpenseBySlug = (slug?: string) =>
   useGroupExpenseStore((s) => s.items.find((i) => i.slug === slug));
+
+export const useIsNameTaken = (excludeId?: string) => {
+  const items = useGroupExpenseStore((s) => s.items);
+
+  return (name: string) => {
+    const key = normalizeName(name);
+    return items.some((i) => i.id !== excludeId && normalizeName(i.name) === key);
+  };
+};

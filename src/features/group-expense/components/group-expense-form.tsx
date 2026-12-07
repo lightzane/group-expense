@@ -12,6 +12,7 @@ import { ContentFormatHelp } from "./content-format-help";
 type Props = {
   initial?: GroupExpenseInput;
   submitLabel?: string;
+  isNameTaken: (name: string) => boolean;
   onSubmit: (input: GroupExpenseInput) => void;
   onCancel: () => void;
 };
@@ -19,14 +20,22 @@ type Props = {
 export function GroupExpenseForm({
   initial, //
   submitLabel = "Create",
+  isNameTaken,
   onSubmit,
   onCancel,
 }: Props) {
   const [name, setName] = useState(initial?.name ?? "");
   const [content, setContent] = useState(initial?.content ?? "");
+  const [nameError, setNameError] = useState<string | null>(null);
   const [error, setError] = useState<ContentError | null>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
   const contentRef = useRef<HTMLTextAreaElement>(null);
   const canSubmit = name.trim() !== "" && content.trim() !== "";
+
+  const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setName(e.target.value);
+    setNameError(null);
+  };
 
   const handleContentChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setContent(e.target.value);
@@ -42,6 +51,12 @@ export function GroupExpenseForm({
     e.preventDefault();
     if (!canSubmit) return;
 
+    if (isNameTaken(name)) {
+      setNameError("A group expense with this name already exists.");
+      nameRef.current?.focus();
+      return;
+    }
+
     const problem = validateContent(content);
     if (problem) return showError(problem);
 
@@ -54,10 +69,18 @@ export function GroupExpenseForm({
         <Label htmlFor="name">Name</Label>
         <Input
           id="name"
+          ref={nameRef}
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={handleNameChange}
+          aria-invalid={nameError ? true : undefined}
+          aria-describedby={nameError ? "name-error" : undefined}
           placeholder="e.g. Weekend trip"
         />
+        {nameError && (
+          <p id="name-error" role="alert" className="text-destructive text-sm">
+            {nameError}
+          </p>
+        )}
       </div>
 
       <div className="space-y-2">
