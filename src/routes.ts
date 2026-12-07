@@ -2,6 +2,7 @@ import { generatePath } from "react-router";
 
 const EXPENSE_NEW = "/expenses/new";
 const EXPENSE_DETAIL = "/expenses/:slug";
+const EXPENSE_EDIT = "/expenses/:slug/edit";
 
 export const routes = {
   home: {
@@ -15,6 +16,10 @@ export const routes = {
   expenseDetail: {
     path: EXPENSE_DETAIL,
     href: (slug: string) => generatePath(EXPENSE_DETAIL, { slug }),
+  },
+  expenseEdit: {
+    path: EXPENSE_EDIT,
+    href: (slug: string) => generatePath(EXPENSE_EDIT, { slug }),
   },
 } as const;
 

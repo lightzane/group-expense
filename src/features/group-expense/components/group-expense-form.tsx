@@ -10,13 +10,20 @@ import { ContentErrorAlert } from "./content-error-alert";
 import { ContentFormatHelp } from "./content-format-help";
 
 type Props = {
+  initial?: GroupExpenseInput;
+  submitLabel?: string;
   onSubmit: (input: GroupExpenseInput) => void;
   onCancel: () => void;
 };
 
-export function GroupExpenseForm({ onSubmit, onCancel }: Props) {
-  const [name, setName] = useState("");
-  const [content, setContent] = useState("");
+export function GroupExpenseForm({
+  initial, //
+  submitLabel = "Create",
+  onSubmit,
+  onCancel,
+}: Props) {
+  const [name, setName] = useState(initial?.name ?? "");
+  const [content, setContent] = useState(initial?.content ?? "");
   const [error, setError] = useState<ContentError | null>(null);
   const contentRef = useRef<HTMLTextAreaElement>(null);
   const canSubmit = name.trim() !== "" && content.trim() !== "";
@@ -75,7 +82,7 @@ export function GroupExpenseForm({ onSubmit, onCancel }: Props) {
           Cancel
         </Button>
         <Button type="submit" disabled={!canSubmit}>
-          Create
+          {submitLabel}
         </Button>
       </div>
     </form>

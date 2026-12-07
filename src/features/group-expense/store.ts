@@ -8,6 +8,7 @@ import type { GroupExpense, GroupExpenseInput } from "./types";
 type GroupExpenseStore = {
   items: GroupExpense[];
   create: (input: GroupExpenseInput) => GroupExpense;
+  update: (id: string, input: GroupExpenseInput) => void;
   remove: (id: string) => void;
   removeMany: (ids: string[]) => void;
 };
@@ -29,6 +30,13 @@ export const useGroupExpenseStore = create<GroupExpenseStore>((set, get) => ({
     set((s) => ({ items: [item, ...s.items] }));
     return item;
   },
+
+  update: (id, { name, content }) =>
+    set((s) => ({
+      items: s.items.map(
+        (i) => (i.id === id ? { ...i, name, content, updatedAt: nowIso() } : i), //
+      ),
+    })),
 
   remove: (id) => set((s) => ({ items: s.items.filter((i) => i.id !== id) })),
 
