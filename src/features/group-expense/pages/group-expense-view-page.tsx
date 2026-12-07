@@ -1,5 +1,7 @@
+import { BackLink } from "@/components/back-link";
+import { GroupExpenseSettlement } from "@/features/group-expense/components/group-expense-settlement";
 import { routes } from "@/routes";
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
 import { useGroupExpenseBySlug } from "../store";
 
 export function GroupExpenseViewPage() {
@@ -8,22 +10,18 @@ export function GroupExpenseViewPage() {
 
   if (!item) {
     return (
-      <div className="mx-auto max-w-2xl p-6">
+      <div className="mx-auto max-w-2xl space-y-4 p-6">
+        <BackLink to={routes.home.href()} />
         <p>Not found.</p>
-        <Link to={routes.home.href()} className="underline">
-          Back
-        </Link>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl p-6">
-      <Link to={routes.home.href()} className="text-sm underline">
-        ← Back
-      </Link>
-      <h1 className="my-4 text-xl font-semibold">{item.name}</h1>
-      <pre className="text-sm whitespace-pre-wrap">{item.content}</pre>
+    <div className="mx-auto max-w-2xl space-y-4 p-6">
+      <BackLink to={routes.home.href()} />
+      <h1 className="text-xl font-semibold">{item.name}</h1>
+      <GroupExpenseSettlement content={item.content} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { nowIso } from "@/lib/date";
 import { uniqueSlug } from "@/lib/slugify";
+import { RESERVED_EXPENSE_SLUGS } from "@/routes";
 import { create } from "zustand";
 import { createDevSeed } from "./seed.dev";
 import type { GroupExpense, GroupExpenseInput } from "./types";
@@ -15,7 +16,7 @@ export const useGroupExpenseStore = create<GroupExpenseStore>((set, get) => ({
   items: import.meta.env.DEV ? createDevSeed() : [],
 
   create: ({ name, content }) => {
-    const taken = new Set(get().items.map((i) => i.slug));
+    const taken = new Set([...get().items.map((i) => i.slug), ...RESERVED_EXPENSE_SLUGS]);
     const now = nowIso();
     const item: GroupExpense = {
       id: crypto.randomUUID(),
