@@ -1,9 +1,6 @@
-import { Button } from "@/components/ui/button";
+import { router } from "@/router";
+import { RouterProvider } from "react-router";
 
 export default function App() {
-  return (
-    <div className="flex min-h-svh w-full items-center justify-center">
-      <Button>Button</Button>
-    </div>
-  );
+  return <RouterProvider router={router} />;
 }

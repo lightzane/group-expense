@@ -1,0 +1,41 @@
+import { nowIso } from "@/lib/date";
+import { uniqueSlug } from "@/lib/slugify";
+import { create } from "zustand";
+import { createDevSeed } from "./seed.dev";
+import type { GroupExpense, GroupExpenseInput } from "./types";
+
+type GroupExpenseStore = {
+  items: GroupExpense[];
+  create: (input: GroupExpenseInput) => GroupExpense;
+  remove: (id: string) => void;
+  removeMany: (ids: string[]) => void;
+};
+
+export const useGroupExpenseStore = create<GroupExpenseStore>((set, get) => ({
+  items: import.meta.env.DEV ? createDevSeed() : [],
+
+  create: ({ name, content }) => {
+    const taken = new Set(get().items.map((i) => i.slug));
+    const now = nowIso();
+    const item: GroupExpense = {
+      id: crypto.randomUUID(),
+      slug: uniqueSlug(name, taken),
+      name,
+      content,
+      createdAt: now,
+      updatedAt: now,
+    };
+    set((s) => ({ items: [item, ...s.items] }));
+    return item;
+  },
+
+  remove: (id) => set((s) => ({ items: s.items.filter((i) => i.id !== id) })),
+
+  removeMany: (ids) => {
+    const drop = new Set(ids);
+    set((s) => ({ items: s.items.filter((i) => !drop.has(i.id)) }));
+  },
+}));
+
+export const useGroupExpenseBySlug = (slug?: string) =>
+  useGroupExpenseStore((s) => s.items.find((i) => i.slug === slug));
