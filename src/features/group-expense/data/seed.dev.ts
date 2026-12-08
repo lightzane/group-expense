@@ -8,9 +8,10 @@
 
 */
 
+import { normalizeName } from "@/features/group-expense/lib/name";
 import { nowIso } from "@/lib/date";
 import { slugify } from "@/lib/slugify";
-import type { GroupExpense } from "./types";
+import type { GroupExpense } from "../types";
 
 const CONTENT = `All amounts are in PHP.
 
@@ -37,6 +38,7 @@ export function createDevSeed(): GroupExpense[] {
       id: crypto.randomUUID(),
       slug: slugify(name),
       name,
+      nameKey: normalizeName(name),
       content: CONTENT,
       createdAt: now,
       updatedAt: now,

@@ -1,24 +1,25 @@
+import { useNavigate, useParams } from "react-router";
+
 import { BackLink } from "@/components/back-link";
 import { routes } from "@/routes";
-import { useNavigate, useParams } from "react-router";
 import { GroupExpenseForm } from "../components/group-expense-form";
 import { GroupExpenseNotFound } from "../components/group-expense-not-found";
-import { useGroupExpenseBySlug, useGroupExpenseStore, useIsNameTaken } from "../store";
+import { useGroupExpenseBySlug } from "../data/queries";
+import { updateExpense } from "../data/repository";
 import type { GroupExpenseInput } from "../types";
 
 export function GroupExpenseEditPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const item = useGroupExpenseBySlug(slug);
-  const update = useGroupExpenseStore((s) => s.update);
-  const isNameTaken = useIsNameTaken(item?.id); // must sit above the `if (!item)` early return
 
-  if (!item) return <GroupExpenseNotFound />;
+  if (item === undefined) return null; // still loading
+  if (item === null) return <GroupExpenseNotFound />;
 
   const viewHref = routes.expenseDetail.href(item.slug);
 
-  const handleSubmit = (input: GroupExpenseInput) => {
-    update(item.id, input);
+  const handleSubmit = async (input: GroupExpenseInput) => {
+    await updateExpense(item.id, input);
     navigate(viewHref, { replace: true });
   };
 
@@ -29,7 +30,6 @@ export function GroupExpenseEditPage() {
       <GroupExpenseForm
         initial={{ name: item.name, content: item.content }}
         submitLabel="Save"
-        isNameTaken={isNameTaken}
         onSubmit={handleSubmit}
         onCancel={() => navigate(viewHref)}
       />

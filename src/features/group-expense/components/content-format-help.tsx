@@ -10,8 +10,8 @@ import {
 } from "@/components/ui/dialog";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { LucideCheck, LucideCopy, LucideInfo } from "lucide-react";
-import { CONTENT_RULES_MARKDOWN, CONTENT_TEMPLATE_MARKDOWN } from "../content-guide";
-import { CONTENT_TEMPLATE } from "../content-template";
+import { CONTENT_RULES_MARKDOWN, CONTENT_TEMPLATE_MARKDOWN } from "../format-guide/content-guide";
+import { CONTENT_TEMPLATE } from "../format-guide/content-template";
 
 export function ContentFormatHelp() {
   const { copied, copy } = useCopyToClipboard();

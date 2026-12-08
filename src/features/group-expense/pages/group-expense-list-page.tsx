@@ -1,20 +1,28 @@
-import { Button } from "@/components/ui/button";
-import { useSelection } from "@/hooks/use-selection";
-import { routes } from "@/routes";
 import { LucidePlus } from "lucide-react";
 import { Link } from "react-router";
+
+import { Button } from "@/components/ui/button";
+import { useConfirm } from "@/hooks/use-confirm";
+import { useSelection } from "@/hooks/use-selection";
+import { routes } from "@/routes";
+
+import { GroupExpenseDeleteDialog } from "../components/group-expense-delete-dialog";
 import { GroupExpenseSelectionBar } from "../components/group-expense-selection-bar";
 import { GroupExpenseTable } from "../components/group-expense-table";
-import { useGroupExpenseStore } from "../store";
+import { useGroupExpenses } from "../data/queries";
+import { removeExpenses } from "../data/repository";
+import type { GroupExpense } from "../types";
 
 export function GroupExpenseListPage() {
-  const items = useGroupExpenseStore((s) => s.items);
-  const remove = useGroupExpenseStore((s) => s.remove);
-  const removeMany = useGroupExpenseStore((s) => s.removeMany);
+  const items = useGroupExpenses();
   const selection = useSelection();
+  const confirm = useConfirm<GroupExpense[]>();
 
-  const deleteSelected = () => {
-    removeMany([...selection.ids]);
+  const askDeleteSelected = () =>
+    confirm.ask(items?.filter((item) => selection.ids.has(item.id)) ?? []);
+
+  const handleConfirm = async () => {
+    await removeExpenses((confirm.value ?? []).map((item) => item.id));
     selection.cancel();
   };
 
@@ -26,7 +34,7 @@ export function GroupExpenseListPage() {
           <GroupExpenseSelectionBar
             count={selection.ids.size}
             onCancel={selection.cancel}
-            onDelete={deleteSelected}
+            onDelete={askDeleteSelected}
           />
         ) : (
           <Button asChild size="sm">
@@ -36,7 +44,19 @@ export function GroupExpenseListPage() {
           </Button>
         )}
       </header>
-      <GroupExpenseTable items={items} selection={selection} onDelete={remove} />
+      {items && (
+        <GroupExpenseTable
+          items={items}
+          selection={selection}
+          onDelete={(item) => confirm.ask([item])}
+        />
+      )}
+      <GroupExpenseDeleteDialog
+        open={confirm.open}
+        onOpenChange={confirm.onOpenChange}
+        items={confirm.value}
+        onConfirm={handleConfirm}
+      />
     </div>
   );
 }

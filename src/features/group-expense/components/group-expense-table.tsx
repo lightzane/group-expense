@@ -6,7 +6,7 @@ import { GroupExpenseRow } from "./group-expense-row";
 type Props = {
   items: GroupExpense[];
   selection: Selection;
-  onDelete: (id: string) => void;
+  onDelete: (item: GroupExpense) => void;
 };
 
 export function GroupExpenseTable({ items, selection, onDelete }: Props) {

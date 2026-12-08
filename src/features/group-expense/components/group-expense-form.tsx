@@ -1,10 +1,12 @@
+import { useRef, useState, type ChangeEvent, type SubmitEvent } from "react";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { validateContent, type ContentError } from "@/features/group-expense/lib/settlement";
 import { selectLine } from "@/lib/textarea";
-import { useRef, useState, type ChangeEvent, type SubmitEvent } from "react";
+import { DuplicateNameError } from "../data/errors";
 import type { GroupExpenseInput } from "../types";
 import { ContentErrorAlert } from "./content-error-alert";
 import { ContentFormatHelp } from "./content-format-help";
@@ -12,25 +14,19 @@ import { ContentFormatHelp } from "./content-format-help";
 type Props = {
   initial?: GroupExpenseInput;
   submitLabel?: string;
-  isNameTaken: (name: string) => boolean;
-  onSubmit: (input: GroupExpenseInput) => void;
+  onSubmit: (input: GroupExpenseInput) => Promise<void>;
   onCancel: () => void;
 };
 
-export function GroupExpenseForm({
-  initial, //
-  submitLabel = "Create",
-  isNameTaken,
-  onSubmit,
-  onCancel,
-}: Props) {
+export function GroupExpenseForm({ initial, submitLabel = "Create", onSubmit, onCancel }: Props) {
   const [name, setName] = useState(initial?.name ?? "");
   const [content, setContent] = useState(initial?.content ?? "");
   const [nameError, setNameError] = useState<string | null>(null);
   const [error, setError] = useState<ContentError | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const contentRef = useRef<HTMLTextAreaElement>(null);
-  const canSubmit = name.trim() !== "" && content.trim() !== "";
+  const canSubmit = name.trim() !== "" && content.trim() !== "" && !submitting;
 
   const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setName(e.target.value);
@@ -47,20 +43,23 @@ export function GroupExpenseForm({
     if (contentRef.current) selectLine(contentRef.current, problem.line);
   };
 
-  const handleSubmit = (e: SubmitEvent) => {
+  const handleSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
     if (!canSubmit) return;
-
-    if (isNameTaken(name)) {
-      setNameError("A group expense with this name already exists.");
-      nameRef.current?.focus();
-      return;
-    }
 
     const problem = validateContent(content);
     if (problem) return showError(problem);
 
-    onSubmit({ name: name.trim(), content: content.trim() });
+    setSubmitting(true);
+    try {
+      await onSubmit({ name: name.trim(), content: content.trim() });
+    } catch (err) {
+      if (!(err instanceof DuplicateNameError)) throw err;
+      setNameError(err.message);
+      nameRef.current?.focus();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

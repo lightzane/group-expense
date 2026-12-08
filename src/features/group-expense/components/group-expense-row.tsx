@@ -11,7 +11,7 @@ import { GroupExpenseRowActions } from "./group-expense-row-actions";
 type Props = {
   item: GroupExpense;
   selection: Selection;
-  onDelete: (id: string) => void;
+  onDelete: (item: GroupExpense) => void;
 };
 
 export function GroupExpenseRow({ item, selection, onDelete }: Props) {
@@ -40,7 +40,7 @@ export function GroupExpenseRow({ item, selection, onDelete }: Props) {
           <GroupExpenseRowActions
             item={item}
             onSelect={() => start(item.id)}
-            onDelete={() => onDelete(item.id)}
+            onDelete={() => onDelete(item)}
           />
         )}
       </TableCell>
