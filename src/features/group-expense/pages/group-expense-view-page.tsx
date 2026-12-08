@@ -2,11 +2,12 @@ import { LucidePencil, LucideTrash2 } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router";
 
 import { BackLink } from "@/components/back-link";
-import { Button } from "@/components/ui/button";
 import { useConfirm } from "@/hooks/use-confirm";
 import { routes } from "@/routes";
 
+import { IconButton } from "@/components/icon-button";
 import { PageContainer } from "@/components/page-container";
+import { CopyContentButton } from "@/features/group-expense/components/copy-content-button";
 import { GroupExpenseDeleteDialog } from "../components/group-expense-delete-dialog";
 import { GroupExpenseNotFound } from "../components/group-expense-not-found";
 import { GroupExpenseSettlement } from "../components/group-expense-settlement";
@@ -34,14 +35,17 @@ export function GroupExpenseViewPage() {
       <header className="flex items-start justify-between gap-4">
         <h1 className="min-w-0 text-xl font-semibold break-words">{item.name}</h1>
         <div className="flex shrink-0 gap-2">
-          <Button asChild variant="outline" size="sm">
-            <Link to={routes.expenseEdit.href(item.slug)}>
-              <LucidePencil /> Edit
-            </Link>
-          </Button>
-          <Button variant="destructive" size="sm" onClick={() => confirm.ask([item])}>
-            <LucideTrash2 /> Delete
-          </Button>
+          <div className="flex shrink-0 gap-2">
+            <CopyContentButton content={item.content} />
+            <IconButton asChild variant="outline" label="Edit">
+              <Link to={routes.expenseEdit.href(item.slug)}>
+                <LucidePencil />
+              </Link>
+            </IconButton>
+            <IconButton variant="destructive" label="Delete" onClick={() => confirm.ask([item])}>
+              <LucideTrash2 />
+            </IconButton>
+          </div>
         </div>
       </header>
       <GroupExpenseSettlement content={item.content} />
