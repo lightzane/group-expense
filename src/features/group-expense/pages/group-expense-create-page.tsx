@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router";
 
 import { BackLink } from "@/components/back-link";
+import { PageContainer } from "@/components/page-container";
 import { routes } from "@/routes";
 import { GroupExpenseForm } from "../components/group-expense-form";
 import { createExpense } from "../data/repository";
@@ -15,10 +16,10 @@ export function GroupExpenseCreatePage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 p-6">
+    <PageContainer>
       <BackLink to={routes.home.href()} />
       <h1 className="text-xl font-semibold">New Group Expense</h1>
       <GroupExpenseForm onSubmit={handleSubmit} onCancel={() => navigate(routes.home.href())} />
-    </div>
+    </PageContainer>
   );
 }

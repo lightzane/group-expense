@@ -1,11 +1,5 @@
-import { BackLink } from "@/components/back-link";
-import { routes } from "@/routes";
+import { PageNotFound } from "@/components/page-not-found";
 
 export function GroupExpenseNotFound() {
-  return (
-    <div className="mx-auto max-w-2xl space-y-4 p-6">
-      <BackLink to={routes.home.href()} />
-      <p>Not found.</p>
-    </div>
-  );
+  return <PageNotFound message="This group expense doesn't exist." />;
 }

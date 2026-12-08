@@ -21,6 +21,9 @@ export const routes = {
     path: EXPENSE_EDIT,
     href: (slug: string) => generatePath(EXPENSE_EDIT, { slug }),
   },
+  notFound: {
+    path: "*",
+  },
 } as const;
 
 /** Slugs that a static /expenses/* route would shadow. Keep in sync with the paths above. */

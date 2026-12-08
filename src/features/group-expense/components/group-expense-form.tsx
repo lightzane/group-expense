@@ -1,11 +1,13 @@
 import { useRef, useState, type ChangeEvent, type SubmitEvent } from "react";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { validateContent, type ContentError } from "@/features/group-expense/lib/settlement";
 import { selectLine } from "@/lib/textarea";
+import { LucideCircleAlert } from "lucide-react";
 import { DuplicateNameError } from "../data/errors";
 import type { GroupExpenseInput } from "../types";
 import { ContentErrorAlert } from "./content-error-alert";
@@ -23,6 +25,7 @@ export function GroupExpenseForm({ initial, submitLabel = "Create", onSubmit, on
   const [content, setContent] = useState(initial?.content ?? "");
   const [nameError, setNameError] = useState<string | null>(null);
   const [error, setError] = useState<ContentError | null>(null);
+  const [saveError, setSaveError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const contentRef = useRef<HTMLTextAreaElement>(null);
@@ -51,12 +54,17 @@ export function GroupExpenseForm({ initial, submitLabel = "Create", onSubmit, on
     if (problem) return showError(problem);
 
     setSubmitting(true);
+    setSaveError(false);
     try {
       await onSubmit({ name: name.trim(), content: content.trim() });
     } catch (err) {
-      if (!(err instanceof DuplicateNameError)) throw err;
-      setNameError(err.message);
-      nameRef.current?.focus();
+      if (err instanceof DuplicateNameError) {
+        setNameError(err.message);
+        nameRef.current?.focus();
+      } else {
+        console.error(err);
+        setSaveError(true);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -98,6 +106,16 @@ export function GroupExpenseForm({ initial, submitLabel = "Create", onSubmit, on
         />
         {error && <ContentErrorAlert error={error} />}
       </div>
+
+      {saveError && (
+        <Alert variant="destructive">
+          <LucideCircleAlert />
+          <AlertTitle>Couldn't save</AlertTitle>
+          <AlertDescription>
+            Something went wrong while saving to this device. Please try again.
+          </AlertDescription>
+        </Alert>
+      )}
 
       <div className="flex justify-end gap-2">
         <Button type="button" variant="ghost" onClick={onCancel}>

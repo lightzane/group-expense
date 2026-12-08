@@ -6,6 +6,7 @@ import { useConfirm } from "@/hooks/use-confirm";
 import { useSelection } from "@/hooks/use-selection";
 import { routes } from "@/routes";
 
+import { PageContainer } from "@/components/page-container";
 import { GroupExpenseDeleteDialog } from "../components/group-expense-delete-dialog";
 import { GroupExpenseSelectionBar } from "../components/group-expense-selection-bar";
 import { GroupExpenseTable } from "../components/group-expense-table";
@@ -27,7 +28,7 @@ export function GroupExpenseListPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 p-6">
+    <PageContainer>
       <header className="flex min-h-9 items-center justify-between">
         <h1 className="text-xl font-semibold">Group Expenses</h1>
         {selection.active ? (
@@ -57,6 +58,6 @@ export function GroupExpenseListPage() {
         items={confirm.value}
         onConfirm={handleConfirm}
       />
-    </div>
+    </PageContainer>
   );
 }

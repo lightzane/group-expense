@@ -1,3 +1,4 @@
+import { PageNotFound } from "@/components/page-not-found";
 import { GroupExpenseCreatePage } from "@/features/group-expense/pages/group-expense-create-page";
 import { GroupExpenseEditPage } from "@/features/group-expense/pages/group-expense-edit-page";
 import { GroupExpenseListPage } from "@/features/group-expense/pages/group-expense-list-page";
@@ -10,4 +11,5 @@ export const router = createBrowserRouter([
   { path: routes.expenseNew.path, element: <GroupExpenseCreatePage /> },
   { path: routes.expenseDetail.path, element: <GroupExpenseViewPage /> },
   { path: routes.expenseEdit.path, element: <GroupExpenseEditPage /> },
+  { path: routes.notFound.path, element: <PageNotFound /> },
 ]);

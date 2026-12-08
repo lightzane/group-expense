@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from "react-router";
 
 import { BackLink } from "@/components/back-link";
+import { PageContainer } from "@/components/page-container";
 import { routes } from "@/routes";
 import { GroupExpenseForm } from "../components/group-expense-form";
 import { GroupExpenseNotFound } from "../components/group-expense-not-found";
@@ -24,7 +25,7 @@ export function GroupExpenseEditPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 p-6">
+    <PageContainer>
       <BackLink to={viewHref} />
       <h1 className="text-xl font-semibold">Edit Group Expense</h1>
       <GroupExpenseForm
@@ -33,6 +34,6 @@ export function GroupExpenseEditPage() {
         onSubmit={handleSubmit}
         onCancel={() => navigate(viewHref)}
       />
-    </div>
+    </PageContainer>
   );
 }

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useConfirm } from "@/hooks/use-confirm";
 import { routes } from "@/routes";
 
+import { PageContainer } from "@/components/page-container";
 import { GroupExpenseDeleteDialog } from "../components/group-expense-delete-dialog";
 import { GroupExpenseNotFound } from "../components/group-expense-not-found";
 import { GroupExpenseSettlement } from "../components/group-expense-settlement";
@@ -28,7 +29,7 @@ export function GroupExpenseViewPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4 p-6">
+    <PageContainer>
       <BackLink to={routes.home.href()} />
       <header className="flex items-start justify-between gap-4">
         <h1 className="min-w-0 text-xl font-semibold break-words">{item.name}</h1>
@@ -50,6 +51,6 @@ export function GroupExpenseViewPage() {
         items={confirm.value}
         onConfirm={handleConfirm}
       />
-    </div>
+    </PageContainer>
   );
 }
