@@ -6,10 +6,13 @@ import { GroupExpenseViewPage } from "@/features/group-expense/pages/group-expen
 import { routes } from "@/routes";
 import { createBrowserRouter } from "react-router";
 
-export const router = createBrowserRouter([
-  { path: routes.home.path, element: <GroupExpenseListPage /> },
-  { path: routes.expenseNew.path, element: <GroupExpenseCreatePage /> },
-  { path: routes.expenseDetail.path, element: <GroupExpenseViewPage /> },
-  { path: routes.expenseEdit.path, element: <GroupExpenseEditPage /> },
-  { path: routes.notFound.path, element: <PageNotFound /> },
-]);
+export const router = createBrowserRouter(
+  [
+    { path: routes.home.path, element: <GroupExpenseListPage /> },
+    { path: routes.expenseNew.path, element: <GroupExpenseCreatePage /> },
+    { path: routes.expenseDetail.path, element: <GroupExpenseViewPage /> },
+    { path: routes.expenseEdit.path, element: <GroupExpenseEditPage /> },
+    { path: routes.notFound.path, element: <PageNotFound /> },
+  ],
+  { basename: import.meta.env.BASE_URL },
+);
