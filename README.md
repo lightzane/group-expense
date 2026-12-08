@@ -7,3 +7,9 @@
 ```bash
 pnpm dev
 ```
+
+## Shadcn/ui
+
+```
+pnpm dlx shadcn@latest apply --preset b7BFfcwHw --only theme
+```
